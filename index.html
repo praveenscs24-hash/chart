@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat UI with CSS Chart</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+body {
+  background: #e5e7eb;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.chat-container {
+  width: 380px;
+  height: 650px;
+  background: #fff;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+.chat-header {
+  background: linear-gradient(90deg,#2563eb,#1e40af);
+  color: white;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+}
+.chat-header img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+.chat-body {
+  flex: 1;
+  background: #f1f5f9;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.message {
+  max-width: 75%;
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  border-radius: 18px;
+  font-size: 14px;
+}
+
+.friend {
+  background: white;
+  border-top-left-radius: 5px;
+}
+
+.user {
+  background: #2563eb;
+  color: white;
+  margin-left: auto;
+  border-top-right-radius: 5px;
+}
+
+.chart-box {
+  background: white;
+  padding: 15px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+}
+
+.chart-title {
+  font-size: 13px;
+  margin-bottom: 10px;
+  color: #1e40af;
+  font-weight: 600;
+}
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  height: 120px;
+  gap: 10px;
+}
+
+.bar {
+  width: 14%;
+  background: linear-gradient(180deg,#2563eb,#60a5fa);
+  border-radius: 8px 8px 0 0;
+  position: relative;
+}
+
+.bar span {
+  position: absolute;
+  bottom: -18px;
+  font-size: 10px;
+  width: 100%;
+  text-align: center;
+  color: #64748b;
+}
+
+.bar1 { height: 40%; }
+.bar2 { height: 60%; }
+.bar3 { height: 45%; }
+.bar4 { height: 70%; }
+.bar5 { height: 90%; }
+.bar6 { height: 80%; }
+.bar7 { height: 100%; }
+
+.chat-input {
+  display: flex;
+  padding: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  outline: none;
+  background: #f1f5f9;
+  border-radius: 25px;
+}
+
+.chat-input button {
+  margin-left: 10px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 25px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+@media(max-width:420px){
+  .chat-container{
+    width:100%;
+    height:100vh;
+    border-radius:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+  <div class="chat-header">
+    <img src="https://i.pravatar.cc/150?img=12">
+    <div>
+      <strong>PRAVEEN</strong><br>
+      <small>Online</small>
+    </div>
+  </div>
+
+  <div class="chat-body">
+
+    <div class="message friend">
+      Your weekly performance report 📊
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-title">Messages Sent (Mon–Sun)</div>
+      <div class="chart">
+        <div class="bar bar1"><span>M</span></div>
+        <div class="bar bar2"><span>T</span></div>
+        <div class="bar bar3"><span>W</span></div>
+        <div class="bar bar4"><span>T</span></div>
+        <div class="bar bar5"><span>F</span></div>
+        <div class="bar bar6"><span>S</span></div>
+        <div class="bar bar7"><span>S</span></div>
+      </div>
+    </div>
+
+    <div class="message user">
+      Nice 📈 Looks awesome!
+    </div>
+
+    <div class="message friend">
+      Engagement increased by 35% 🚀
+    </div>
+
+  </div>
+
+  <div class="chat-input">
+    <input type="text" placeholder="Type a message...">
+    <button>Send</button>
+  </div>
+
+</div>
+</body>
+</html>
